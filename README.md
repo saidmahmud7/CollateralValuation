@@ -148,7 +148,6 @@ POST /valuations/{id}/send-to-colvir   → залоговая стоимость
 | Стоп-факторы блокируют оценку (VIN ≠ техпаспорт и отсутствие VIN/номера — автоматически) | `StopFactors.Evaluate` |
 | Согласование не менее чем 2 сотрудниками | `VehicleValuation.Approve` (согласующий ≠ оценщик) |
 | Подпись залогодателя перед передачей | `ConfirmPledgorConsent` |
-| Передача в Colvir | `IColvirClient` (`Colvir:Mode = Mock / Http`) |
 | Мониторинг: 12 мес. / 3 мес. для проблемных, напоминания | `CollateralCase.RegisterPledgedValue`, `MonitoringBackgroundService` |
 | Роли и права | атрибуты `[Authorize(Roles=…)]` + проверки в сервисах |
 | Справочники (коэффициенты, марки → страна, корректировки, настройки) | `/api/references/*`, правит администратор |
@@ -166,7 +165,6 @@ POST /valuations/{id}/send-to-colvir   → залоговая стоимость
    пробег залога меньше → аналогу −3%. Порог «большой разницы» в пробеге — 20 000 км (настройка `MileageThreshold`).
 4. **Шаблон «санад.docx»** не был приложен — акт формируется по структуре, описанной в требованиях.
    Пришлите шаблон, подгоню вёрстку и формулировки на таджикском.
-5. **Формат обмена с Colvir** в ТЗ не описан — `HttpColvirClient` отправляет JSON (`ColvirCollateralMessage`), контракт нужно согласовать с командой АБС.
 6. Модуль оценивает только автомобили (как в границах проекта). Недвижимость регистрируется в осмотре, но её оценка — отдельный модуль.
 
 ---
@@ -178,7 +176,6 @@ POST /valuations/{id}/send-to-colvir   → залоговая стоимость
 | `ConnectionStrings:Default` | PostgreSQL |
 | `FileStorage:RootPath` | папка для фото/видео/сканов |
 | `Nbt:UrlTemplate` | адрес XML-курсов НБТ (`{0}` — дата yyyy-MM-dd) |
-| `Colvir:Mode` | `Mock` (заглушка) или `Http` + `BaseUrl`, `Endpoint`, `ApiKey` |
 | `Auth:AccessTokenMinutes`, `Auth:RefreshTokenDays` | время жизни токенов |
 | `Seed:DemoData` | создавать демо-пользователей и филиалы |
 | `Cors:Origins` | адреса фронтенда (по умолчанию Vite :5173) |
