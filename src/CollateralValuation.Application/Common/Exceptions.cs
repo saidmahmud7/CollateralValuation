@@ -15,6 +15,18 @@ public class UnauthorizedException : Exception
     public UnauthorizedException(string message = "Неверный логин или пароль.") : base(message) { }
 }
 
+/// <summary>Функция временно недоступна / не настроена (HTTP 503).</summary>
+public class ServiceUnavailableException : Exception
+{
+    public ServiceUnavailableException(string message) : base(message) { }
+}
+
+/// <summary>Ошибка внешнего сервиса — Google Vision, Colvir и т.п. (HTTP 502).</summary>
+public class ExternalServiceException : Exception
+{
+    public ExternalServiceException(string message, Exception? inner = null) : base(message, inner) { }
+}
+
 public class ValidationException : Exception
 {
     public IReadOnlyDictionary<string, string[]> Errors { get; }

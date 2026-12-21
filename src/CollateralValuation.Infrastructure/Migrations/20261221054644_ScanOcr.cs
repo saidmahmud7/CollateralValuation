@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace CollateralValuation.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class Inital : Migration
+    public partial class ScanOcr : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -313,8 +313,7 @@ namespace CollateralValuation.Infrastructure.Migrations
                     ReturnComment = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: true),
                     PledgorConsentSigned = table.Column<bool>(type: "boolean", nullable: false),
                     PledgorConsentAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
-                    ColvirReference = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
-                    SentToColvirAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    PledgeRegisteredAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     CreatedBy = table.Column<Guid>(type: "uuid", nullable: true),
                     UpdatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),

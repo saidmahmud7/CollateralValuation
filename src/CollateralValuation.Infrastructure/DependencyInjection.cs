@@ -2,6 +2,7 @@ using CollateralValuation.Application.Abstractions;
 using CollateralValuation.Application.Common;
 using CollateralValuation.Application.Services;
 using CollateralValuation.Infrastructure.Documents;
+using CollateralValuation.Infrastructure.Ocr;
 using CollateralValuation.Infrastructure.Persistence;
 using CollateralValuation.Infrastructure.Seed;
 using CollateralValuation.Infrastructure.Services;
@@ -20,11 +21,19 @@ public static class DependencyInjection
 
         services.Configure<FileStorageOptions>(configuration.GetSection("FileStorage"));
         services.Configure<NbtOptions>(configuration.GetSection("Nbt"));
+        services.Configure<GoogleVisionOptions>(configuration.GetSection("GoogleVision"));
+        services.Configure<TesseractOptions>(configuration.GetSection("Tesseract"));
 
         services.AddSingleton<IPasswordHasher, PasswordHasherAdapter>();
         services.AddSingleton<IFileStorage, LocalFileStorage>();
         services.AddSingleton<IDocumentGenerator, DocumentGenerator>();
         services.AddHttpClient<IExchangeRateProvider, NbtExchangeRateProvider>();
+        // Движок распознавания техпаспорта: "Tesseract" (локально, по умолчанию) или "Google" (Cloud Vision)
+        var ocrProvider = configuration["Ocr:Provider"] ?? "Tesseract";
+        if (ocrProvider.Equals("Google", StringComparison.OrdinalIgnoreCase))
+            services.AddSingleton<ITechPassportOcr, GoogleVisionTechPassportOcr>();
+        else
+            services.AddSingleton<ITechPassportOcr, TesseractTechPassportOcr>();
 
         services.AddScoped<DataSeeder>();
         services.AddHostedService<MonitoringBackgroundService>();

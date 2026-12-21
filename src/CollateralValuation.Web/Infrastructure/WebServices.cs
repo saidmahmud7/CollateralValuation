@@ -36,12 +36,16 @@ public class GlobalExceptionHandler(IProblemDetailsService problemDetails, ILogg
             NotFoundException => (StatusCodes.Status404NotFound, "Не найдено"),
             ForbiddenException => (StatusCodes.Status403Forbidden, "Доступ запрещён"),
             UnauthorizedException => (StatusCodes.Status401Unauthorized, "Не авторизован"),
+            ServiceUnavailableException => (StatusCodes.Status503ServiceUnavailable, "Сервис недоступен"),
+            ExternalServiceException => (StatusCodes.Status502BadGateway, "Ошибка внешнего сервиса"),
             BadHttpRequestException => (StatusCodes.Status400BadRequest, "Некорректный запрос"),
             _ => (StatusCodes.Status500InternalServerError, "Внутренняя ошибка сервера")
         };
 
         if (status == StatusCodes.Status500InternalServerError)
             logger.LogError(exception, "Необработанная ошибка");
+        else if (status == StatusCodes.Status502BadGateway)
+            logger.LogError(exception, "Ошибка внешнего сервиса");
 
         var details = new ProblemDetails
         {

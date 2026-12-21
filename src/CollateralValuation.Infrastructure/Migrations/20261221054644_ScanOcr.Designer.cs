@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace CollateralValuation.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261113034332_Inital")]
-    partial class Inital
+    [Migration("20261221054644_ScanOcr")]
+    partial class ScanOcr
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -623,10 +623,6 @@ namespace CollateralValuation.Infrastructure.Migrations
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)");
 
-                    b.Property<string>("ColvirReference")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -653,6 +649,9 @@ namespace CollateralValuation.Infrastructure.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
 
+                    b.Property<DateTime?>("PledgeRegisteredAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<DateTime?>("PledgorConsentAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -668,9 +667,6 @@ namespace CollateralValuation.Infrastructure.Migrations
 
                     b.Property<int>("RoundingStep")
                         .HasColumnType("integer");
-
-                    b.Property<DateTime?>("SentToColvirAt")
-                        .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("Status")
                         .HasColumnType("integer");

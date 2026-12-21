@@ -22,4 +22,9 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.6" />
   </ItemGroup>
 
+  <!-- Языковые модели Tesseract (rus, tgk, eng, osd) копируются рядом с приложением -->
+  <ItemGroup>
+    <None Include="tessdata\**\*.traineddata" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

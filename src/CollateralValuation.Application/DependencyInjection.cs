@@ -1,4 +1,5 @@
 using CollateralValuation.Application.Services;
+using CollateralValuation.Application.Services.TechPassport;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace CollateralValuation.Application;
@@ -17,6 +18,7 @@ public static class DependencyInjection
         services.AddScoped<ValuationService>();
         services.AddScoped<DocumentService>();
         services.AddScoped<MonitoringService>();
+        services.AddScoped<TechPassportService>();
         return services;
     }
 }

@@ -620,10 +620,6 @@ namespace CollateralValuation.Infrastructure.Migrations
                         .HasPrecision(18, 4)
                         .HasColumnType("numeric(18,4)");
 
-                    b.Property<string>("ColvirReference")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -650,6 +646,9 @@ namespace CollateralValuation.Infrastructure.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
 
+                    b.Property<DateTime?>("PledgeRegisteredAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<DateTime?>("PledgorConsentAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -665,9 +664,6 @@ namespace CollateralValuation.Infrastructure.Migrations
 
                     b.Property<int>("RoundingStep")
                         .HasColumnType("integer");
-
-                    b.Property<DateTime?>("SentToColvirAt")
-                        .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("Status")
                         .HasColumnType("integer");
