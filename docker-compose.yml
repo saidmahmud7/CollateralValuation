@@ -24,10 +24,13 @@ services:
       ASPNETCORE_URLS: http://+:8080
       ConnectionStrings__Default: Host=db;Port=5432;Database=collateral_valuation;Username=postgres;Password=postgres
       FileStorage__RootPath: /app/storage
+      # Распознавание техпаспорта: положите JSON-ключ сервисного аккаунта в ./secrets/google-vision.json
+      GoogleVision__CredentialsPath: /app/secrets/google-vision.json
     ports:
       - "5080:8080"
     volumes:
       - storage:/app/storage
+      - ./secrets:/app/secrets:ro
 
 volumes:
   pgdata:

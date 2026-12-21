@@ -6,3 +6,8 @@ obj/
 *.suo
 storage/
 appsettings.*.local.json
+
+# Ключи Google Cloud (распознавание техпаспорта)
+secrets/
+*-credentials.json
+google-vision*.json

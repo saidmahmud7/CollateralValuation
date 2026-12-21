@@ -130,6 +130,33 @@ POST /valuations/{id}/send-to-colvir   → залоговая стоимость
 
 ---
 
+## 🆕 Автоматическое распознавание техпаспорта
+
+Кнопка «Автоматическое распознавание» в форме авто (фронт) вызывает
+`POST /api/cases/{id}/tech-passport/recognize` (multipart: `front`, `back`) — OCR (по умолчанию локальный Tesseract,
+либо Google Cloud Vision — `Ocr:Provider`) читает
+техпаспорт, бэкенд возвращает готовые значения для формы (`vehicle.*` — те же имена, что в `PUT /vehicle`),
+предупреждения (несовпадение VIN, владелец ≠ залогодатель…) и список нераспознанных полей.
+Данные авто сохраняет сам эксперт обычным `PUT /api/cases/{id}/vehicle` — распознавание ничего не пишет без него.
+
+Настройка: по умолчанию ничего не нужно — модели Tesseract (rus, tgk, eng) лежат в `src/CollateralValuation.Web/tessdata`
+(на Windows нужен Visual C++ Redistributable x64). Для Google: `"Ocr": { "Provider": "Google" }` + `GoogleVision:CredentialsPath`.
+
+| Слой | Файл |
+|---|---|
+| Контракт OCR | `Application/Abstractions/TechPassportOcr.cs` |
+| DTO | `Application/Dtos/TechPassportDtos.cs` |
+| Разбор полей (без зависимостей) | `Application/Services/TechPassport/TechPassportParser.cs` |
+| Сценарии | `Application/Services/TechPassport/TechPassportService.cs` |
+| Tesseract (локально) | `Infrastructure/Ocr/TesseractTechPassportOcr.cs` |
+| Google Vision | `Infrastructure/Ocr/GoogleVisionTechPassportOcr.cs` |
+| Подготовка фото / PDF, сборка строк | `Infrastructure/Ocr/OcrImageTools.cs`, `OcrRowBuilder.cs` |
+| API | `Web/Controllers/TechPassportController.cs` |
+
+**Полный справочник всех эндпоинтов — [`docs/API.md`](docs/API.md).**
+
+---
+
 ## Как реализованы требования
 
 | Требование | Где |
